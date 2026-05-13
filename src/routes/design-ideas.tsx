@@ -26,17 +26,17 @@ export const Route = createFileRoute("/design-ideas")({
 });
 
 const items = [
-  { img: kitchen, title: "Kitchen", count: "320+ Designs" },
-  { img: bedroom, title: "Master Bedroom", count: "280+ Designs" },
-  { img: living, title: "Living Room", count: "240+ Designs" },
-  { img: bathroom, title: "Bathroom", count: "150+ Designs" },
-  { img: wardrobe, title: "Wardrobe", count: "180+ Designs" },
-  { img: dining, title: "Dining Room", count: "120+ Designs" },
-  { img: kids, title: "Kids Bedroom", count: "90+ Designs" },
-  { img: office, title: "Home Office", count: "70+ Designs" },
-  { img: pooja, title: "Pooja Room", count: "60+ Designs" },
-  { img: foyer, title: "Foyer", count: "45+ Designs" },
-  { img: fullHome, title: "Full Home", count: "50+ Designs" },
+  { slug: "kitchen", img: kitchen, title: "Modular Kitchen", count: "10 Designs" },
+  { slug: "bedroom", img: bedroom, title: "Master Bedroom", count: "10 Designs" },
+  { slug: "living", img: living, title: "Living Room", count: "10 Designs" },
+  { slug: "bathroom", img: bathroom, title: "Bathroom", count: "10 Designs" },
+  { slug: "wardrobe", img: wardrobe, title: "Wardrobe", count: "10 Designs" },
+  { slug: "dining", img: dining, title: "Dining Room", count: "10 Designs" },
+  { slug: "kids", img: kids, title: "Kids Bedroom", count: "10 Designs" },
+  { slug: "office", img: office, title: "Home Office", count: "10 Designs" },
+  { slug: "pooja", img: pooja, title: "Pooja Room", count: "10 Designs" },
+  { slug: "foyer", img: foyer, title: "Foyer", count: "10 Designs" },
+  { slug: "full-home", img: fullHome, title: "Full Home", count: "10 Designs" },
 ];
 
 function DesignIdeas() {
@@ -49,12 +49,17 @@ function DesignIdeas() {
           <h1 className="font-display text-5xl md:text-6xl">Home Interior Design</h1>
         </div>
         <p className="mt-5 max-w-3xl text-muted-foreground">
-          We bring you carefully-curated interior design ideas to give your home a brand new look. Explore exclusive designs and trends that are every bit inspirational as they are practical — crafted by our team of expert designers at Luxe Infra.
+          We bring you carefully-curated interior design ideas to give your home a brand new look. Explore exclusive designs and trends crafted by our team of expert designers at Luxe Infra.
         </p>
 
         <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {items.map((c) => (
-            <article key={c.title} className="group overflow-hidden rounded-2xl border border-border bg-card shadow-[var(--shadow-card)] transition hover:-translate-y-1 hover:shadow-[var(--shadow-elegant)]">
+            <Link
+              key={c.title}
+              to="/design-ideas/$category"
+              params={{ category: c.slug }}
+              className="group overflow-hidden rounded-2xl border border-border bg-card shadow-[var(--shadow-card)] transition hover:-translate-y-1 hover:shadow-[var(--shadow-elegant)]"
+            >
               <div className="relative aspect-[4/3] overflow-hidden">
                 <img src={c.img} alt={c.title} loading="lazy" width={1024} height={768} className="h-full w-full object-cover transition duration-700 group-hover:scale-105" />
               </div>
@@ -65,10 +70,11 @@ function DesignIdeas() {
                 </div>
                 <ArrowRight className="h-5 w-5 text-primary transition group-hover:translate-x-1" />
               </div>
-            </article>
+            </Link>
           ))}
         </div>
       </section>
     </PageShell>
   );
 }
+

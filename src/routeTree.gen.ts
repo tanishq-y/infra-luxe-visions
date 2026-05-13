@@ -15,6 +15,7 @@ import { Route as DesignIdeasRouteImport } from './routes/design-ideas'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as DesignIdeasCategoryRouteImport } from './routes/design-ideas.$category'
 
 const ServicesRoute = ServicesRouteImport.update({
   id: '/services',
@@ -46,31 +47,39 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DesignIdeasCategoryRoute = DesignIdeasCategoryRouteImport.update({
+  id: '/$category',
+  path: '/$category',
+  getParentRoute: () => DesignIdeasRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
-  '/design-ideas': typeof DesignIdeasRoute
+  '/design-ideas': typeof DesignIdeasRouteWithChildren
   '/projects': typeof ProjectsRoute
   '/services': typeof ServicesRoute
+  '/design-ideas/$category': typeof DesignIdeasCategoryRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
-  '/design-ideas': typeof DesignIdeasRoute
+  '/design-ideas': typeof DesignIdeasRouteWithChildren
   '/projects': typeof ProjectsRoute
   '/services': typeof ServicesRoute
+  '/design-ideas/$category': typeof DesignIdeasCategoryRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
-  '/design-ideas': typeof DesignIdeasRoute
+  '/design-ideas': typeof DesignIdeasRouteWithChildren
   '/projects': typeof ProjectsRoute
   '/services': typeof ServicesRoute
+  '/design-ideas/$category': typeof DesignIdeasCategoryRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -81,8 +90,16 @@ export interface FileRouteTypes {
     | '/design-ideas'
     | '/projects'
     | '/services'
+    | '/design-ideas/$category'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/about' | '/contact' | '/design-ideas' | '/projects' | '/services'
+  to:
+    | '/'
+    | '/about'
+    | '/contact'
+    | '/design-ideas'
+    | '/projects'
+    | '/services'
+    | '/design-ideas/$category'
   id:
     | '__root__'
     | '/'
@@ -91,13 +108,14 @@ export interface FileRouteTypes {
     | '/design-ideas'
     | '/projects'
     | '/services'
+    | '/design-ideas/$category'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
   ContactRoute: typeof ContactRoute
-  DesignIdeasRoute: typeof DesignIdeasRoute
+  DesignIdeasRoute: typeof DesignIdeasRouteWithChildren
   ProjectsRoute: typeof ProjectsRoute
   ServicesRoute: typeof ServicesRoute
 }
@@ -146,27 +164,36 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/design-ideas/$category': {
+      id: '/design-ideas/$category'
+      path: '/$category'
+      fullPath: '/design-ideas/$category'
+      preLoaderRoute: typeof DesignIdeasCategoryRouteImport
+      parentRoute: typeof DesignIdeasRoute
+    }
   }
 }
+
+interface DesignIdeasRouteChildren {
+  DesignIdeasCategoryRoute: typeof DesignIdeasCategoryRoute
+}
+
+const DesignIdeasRouteChildren: DesignIdeasRouteChildren = {
+  DesignIdeasCategoryRoute: DesignIdeasCategoryRoute,
+}
+
+const DesignIdeasRouteWithChildren = DesignIdeasRoute._addFileChildren(
+  DesignIdeasRouteChildren,
+)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
   ContactRoute: ContactRoute,
-  DesignIdeasRoute: DesignIdeasRoute,
+  DesignIdeasRoute: DesignIdeasRouteWithChildren,
   ProjectsRoute: ProjectsRoute,
   ServicesRoute: ServicesRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { startInstance } from './start.ts'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-    config: Awaited<ReturnType<typeof startInstance.getOptions>>
-  }
-}
