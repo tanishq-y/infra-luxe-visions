@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { PageShell } from "@/components/PageShell";
-import { ArrowRight, Sparkles, ShieldCheck, Hammer, Clock } from "lucide-react";
+import { ArrowRight, Sparkles, ShieldCheck, Hammer, Clock, MessageCircle } from "lucide-react";
 import heroImg from "@/assets/hero-living.jpg";
 import kitchen from "@/assets/kitchen.jpg";
 import bedroom from "@/assets/bedroom.jpg";
@@ -42,7 +42,7 @@ const categories = [
 
 const usp = [
   { icon: Sparkles, title: "Bespoke Design", desc: "Personalized interiors tailored to how you live." },
-  { icon: ShieldCheck, title: "10-Year Warranty", desc: "On all modular kitchens and wardrobes." },
+  { icon: ShieldCheck, title: "Upto 5-Year Warranty", desc: "On all modular kitchens and wardrobes." },
   { icon: Hammer, title: "Quality Craftsmanship", desc: "Premium materials, precision execution." },
   { icon: Clock, title: "On-Time Delivery", desc: "45-day handover for full home interiors." },
 ];
@@ -171,6 +171,18 @@ function HomePage() {
           <Link to="/contact" className="rounded-full border border-border bg-card px-7 py-3.5 text-sm font-semibold hover:bg-accent">Book Online</Link>
         </div>
       </section>
+
+      {/* WhatsApp floating button */}
+      <a
+        href="https://wa.me/9026271638"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Chat on WhatsApp"
+        className="fixed bottom-6 right-6 z-50 flex items-center gap-2 rounded-full bg-[#25D366] px-5 py-3.5 text-sm font-semibold text-white shadow-[var(--shadow-elegant)] transition hover:scale-105"
+      >
+        <MessageCircle className="h-5 w-5" />
+        <span className="hidden sm:inline">Chat on WhatsApp</span>
+      </a>
     </PageShell>
   );
 }
