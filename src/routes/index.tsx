@@ -72,8 +72,8 @@ function HomePage() {
               </Link>
             </div>
             <div className="mt-10 flex flex-wrap items-center gap-8 border-t border-border pt-8">
-              <div><div className="font-display text-3xl text-primary">500+</div><div className="text-xs uppercase tracking-wider text-muted-foreground">Homes Designed</div></div>
-              <div><div className="font-display text-3xl text-primary">10 Yr</div><div className="text-xs uppercase tracking-wider text-muted-foreground">Warranty</div></div>
+              <div><div className="font-display text-3xl text-primary">50+</div><div className="text-xs uppercase tracking-wider text-muted-foreground">Homes Designed</div></div>
+              <div><div className="font-display text-3xl text-primary">Upto 5 Yr</div><div className="text-xs uppercase tracking-wider text-muted-foreground">Warranty</div></div>
               <div><div className="font-display text-3xl text-primary">45 Day</div><div className="text-xs uppercase tracking-wider text-muted-foreground">Handover</div></div>
             </div>
           </div>
