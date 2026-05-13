@@ -23,11 +23,11 @@ const categories: Record<string, { title: string; blurb: string }> = {
 };
 
 export const Route = createFileRoute("/design-ideas/$category")({
-  loader: ({ params }) => {
+  loader: ({ params }): { meta: { title: string; blurb: string }; images: string[] } => {
     const meta = categories[params.category];
     if (!meta) throw notFound();
     const prefix = `/src/assets/ideas/${params.category}/`;
-    const images = Object.entries(allImages)
+    const images: string[] = Object.entries(allImages)
       .filter(([k]) => k.startsWith(prefix))
       .sort(([a], [b]) => a.localeCompare(b))
       .map(([, url]) => url);
