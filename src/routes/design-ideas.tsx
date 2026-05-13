@@ -49,7 +49,7 @@ function DesignIdeas() {
           <h1 className="font-display text-5xl md:text-6xl">Home Interior Design</h1>
         </div>
         <p className="mt-5 max-w-3xl text-muted-foreground">
-          We bring you carefully-curated interior design ideas to give your home a brand new look. Explore exclusive designs and trends that are every bit inspirational as they are practical — crafted by our team of expert designers at Luxe Infra.
+          We bring you carefully-curated interior design ideas to give your home a brand new look. Explore exclusive designs and trends crafted by our team of expert designers at Luxe Infra.
         </p>
 
         <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -60,23 +60,6 @@ function DesignIdeas() {
               params={{ category: c.slug }}
               className="group overflow-hidden rounded-2xl border border-border bg-card shadow-[var(--shadow-card)] transition hover:-translate-y-1 hover:shadow-[var(--shadow-elegant)]"
             >
-
-function DesignIdeas() {
-  return (
-    <PageShell>
-      <section className="mx-auto max-w-7xl px-5 py-16">
-        <p className="text-sm text-muted-foreground"><Link to="/" className="hover:text-primary">Home</Link> / Design Ideas</p>
-        <div className="mt-6 flex items-center gap-3">
-          <span className="h-8 w-1 rounded bg-primary" />
-          <h1 className="font-display text-5xl md:text-6xl">Home Interior Design</h1>
-        </div>
-        <p className="mt-5 max-w-3xl text-muted-foreground">
-          We bring you carefully-curated interior design ideas to give your home a brand new look. Explore exclusive designs and trends that are every bit inspirational as they are practical — crafted by our team of expert designers at Luxe Infra.
-        </p>
-
-        <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {items.map((c) => (
-            <article key={c.title} className="group overflow-hidden rounded-2xl border border-border bg-card shadow-[var(--shadow-card)] transition hover:-translate-y-1 hover:shadow-[var(--shadow-elegant)]">
               <div className="relative aspect-[4/3] overflow-hidden">
                 <img src={c.img} alt={c.title} loading="lazy" width={1024} height={768} className="h-full w-full object-cover transition duration-700 group-hover:scale-105" />
               </div>
@@ -87,10 +70,11 @@ function DesignIdeas() {
                 </div>
                 <ArrowRight className="h-5 w-5 text-primary transition group-hover:translate-x-1" />
               </div>
-            </article>
+            </Link>
           ))}
         </div>
       </section>
     </PageShell>
   );
 }
+
