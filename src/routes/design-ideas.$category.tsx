@@ -84,7 +84,7 @@ function CategoryPage() {
           <p className="mt-12 text-muted-foreground">Designs coming soon.</p>
         ) : (
           <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {images.map((src, i) => (
+            {images.map((src: string, i: number) => (
               <figure key={src} className="group overflow-hidden rounded-2xl border border-border bg-card shadow-[var(--shadow-card)] transition hover:-translate-y-1 hover:shadow-[var(--shadow-elegant)]">
                 <div className="relative aspect-[4/3] overflow-hidden">
                   <img src={src} alt={`${meta.title} design ${i + 1}`} loading="lazy" width={1024} height={768} className="h-full w-full object-cover transition duration-700 group-hover:scale-105" />
