@@ -27,7 +27,7 @@ export function SiteHeader() {
         </div>
       </div>
 
-      <div className="border-b border-border bg-[var(--gradient-warm)]/95 backdrop-blur supports-[backdrop-filter]:bg-[var(--gradient-warm)]">
+      <div className="border-b border-border backdrop-blur" style={{ backgroundImage: "var(--gradient-warm)" }}>
         <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-5">
           <Link to="/" className="group flex items-center gap-3">
             <img src={logo} alt="Luxe Infra" className="h-12 w-auto transition duration-500 group-hover:scale-[1.04]" />
