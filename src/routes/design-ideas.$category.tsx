@@ -84,13 +84,19 @@ function CategoryPage() {
         <p className="mt-5 max-w-3xl text-muted-foreground">{meta.blurb}</p>
 
         {images.length === 0 ? (
-          <p className="mt-12 text-muted-foreground">Designs coming soon.</p>
+          <div className="mt-12 rounded-2xl border border-border bg-card p-8">
+            <p className="font-display text-2xl">Designs coming soon</p>
+            <p className="mt-2 text-muted-foreground">
+              We're photographing this collection right now. Call us on{" "}
+              <a href="tel:9026271638" className="text-primary hover:underline">90262 71638</a> and we'll share them directly.
+            </p>
+          </div>
         ) : (
           <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {images.map((src: string, i: number) => (
               <figure key={src} className="group overflow-hidden rounded-2xl border border-border bg-card shadow-[var(--shadow-card)] transition hover:-translate-y-1 hover:shadow-[var(--shadow-elegant)]">
                 <div className="relative aspect-[4/3] overflow-hidden">
-                  <img src={src} alt={`${meta.title} design ${i + 1}`} loading="lazy" width={1024} height={768} className="h-full w-full object-cover transition duration-700 group-hover:scale-105" />
+                  <SafeImage src={src} alt={`${meta.title} design ${i + 1}`} loading="lazy" width={1024} height={768} className="h-full w-full object-cover transition duration-700 group-hover:scale-105" />
                 </div>
                 <figcaption className="flex items-center justify-between p-5">
                   <span className="font-display text-lg">Design {String(i + 1).padStart(2, "0")}</span>
