@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { PageShell } from "@/components/PageShell";
+import { RouteErrorFallback, RouteNotFound } from "@/components/RouteError";
 import fullHome from "@/assets/full-home.jpg";
 
 export const Route = createFileRoute("/about")({
@@ -12,6 +13,8 @@ export const Route = createFileRoute("/about")({
     ],
   }),
   component: About,
+  errorComponent: ({ error, reset }) => <RouteErrorFallback error={error} reset={reset} />,
+  notFoundComponent: () => <RouteNotFound />,
 });
 
 function About() {

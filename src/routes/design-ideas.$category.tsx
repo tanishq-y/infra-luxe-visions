@@ -1,5 +1,7 @@
-import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { createFileRoute, Link, notFound, isNotFound } from "@tanstack/react-router";
 import { PageShell } from "@/components/PageShell";
+import { SafeImage } from "@/components/SafeImage";
+import { RouteErrorFallback, RouteNotFound } from "@/components/RouteError";
 import { ArrowLeft } from "lucide-react";
 
 const allImages = import.meta.glob("/src/assets/ideas/**/*.jpg", {
@@ -26,11 +28,20 @@ export const Route = createFileRoute("/design-ideas/$category")({
   loader: ({ params }): { meta: { title: string; blurb: string }; images: string[] } => {
     const meta = categories[params.category];
     if (!meta) throw notFound();
-    const prefix = `/src/assets/ideas/${params.category}/`;
-    const images: string[] = Object.entries(allImages)
-      .filter(([k]) => k.startsWith(prefix))
-      .sort(([a], [b]) => a.localeCompare(b))
-      .map(([, url]) => url);
+
+    let images: string[] = [];
+    try {
+      const prefix = `/src/assets/ideas/${params.category}/`;
+      images = Object.entries(allImages)
+        .filter(([k]) => k.startsWith(prefix))
+        .sort(([a], [b]) => a.localeCompare(b))
+        .map(([, url]) => url);
+    } catch (error) {
+      // A gallery hiccup shouldn't take the whole page down — show the page without images.
+      console.error(error);
+      images = [];
+    }
+
     return { meta, images };
   },
   head: ({ loaderData }) => ({
@@ -40,27 +51,19 @@ export const Route = createFileRoute("/design-ideas/$category")({
           { name: "description", content: loaderData.meta.blurb },
           { property: "og:title", content: `${loaderData.meta.title} — Luxe Infra` },
           { property: "og:description", content: loaderData.meta.blurb },
-          { property: "og:image", content: loaderData.images[0] },
+          ...(loaderData.images[0] ? [{ property: "og:image", content: loaderData.images[0] }] : []),
         ]
       : [],
   }),
   component: CategoryPage,
-  errorComponent: ({ error }) => (
-    <PageShell>
-      <div className="mx-auto max-w-3xl px-5 py-24 text-center">
-        <h1 className="font-display text-4xl">Something went wrong</h1>
-        <p className="mt-3 text-muted-foreground">{error.message}</p>
-        <Link to="/design-ideas" className="mt-6 inline-block text-primary underline">Back to Design Ideas</Link>
-      </div>
-    </PageShell>
-  ),
+  errorComponent: ({ error, reset }) =>
+    isNotFound(error) ? (
+      <RouteNotFound title="Category not found" description="We couldn't find that design category." />
+    ) : (
+      <RouteErrorFallback error={error} reset={reset} title="This gallery didn't load" />
+    ),
   notFoundComponent: () => (
-    <PageShell>
-      <div className="mx-auto max-w-3xl px-5 py-24 text-center">
-        <h1 className="font-display text-4xl">Category not found</h1>
-        <Link to="/design-ideas" className="mt-6 inline-block text-primary underline">Back to Design Ideas</Link>
-      </div>
-    </PageShell>
+    <RouteNotFound title="Category not found" description="We couldn't find that design category." />
   ),
 });
 
@@ -81,13 +84,19 @@ function CategoryPage() {
         <p className="mt-5 max-w-3xl text-muted-foreground">{meta.blurb}</p>
 
         {images.length === 0 ? (
-          <p className="mt-12 text-muted-foreground">Designs coming soon.</p>
+          <div className="mt-12 rounded-2xl border border-border bg-card p-8">
+            <p className="font-display text-2xl">Designs coming soon</p>
+            <p className="mt-2 text-muted-foreground">
+              We're photographing this collection right now. Call us on{" "}
+              <a href="tel:9026271638" className="text-primary hover:underline">90262 71638</a> and we'll share them directly.
+            </p>
+          </div>
         ) : (
           <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {images.map((src: string, i: number) => (
               <figure key={src} className="group overflow-hidden rounded-2xl border border-border bg-card shadow-[var(--shadow-card)] transition hover:-translate-y-1 hover:shadow-[var(--shadow-elegant)]">
                 <div className="relative aspect-[4/3] overflow-hidden">
-                  <img src={src} alt={`${meta.title} design ${i + 1}`} loading="lazy" width={1024} height={768} className="h-full w-full object-cover transition duration-700 group-hover:scale-105" />
+                  <SafeImage src={src} alt={`${meta.title} design ${i + 1}`} loading="lazy" width={1024} height={768} className="h-full w-full object-cover transition duration-700 group-hover:scale-105" />
                 </div>
                 <figcaption className="flex items-center justify-between p-5">
                   <span className="font-display text-lg">Design {String(i + 1).padStart(2, "0")}</span>

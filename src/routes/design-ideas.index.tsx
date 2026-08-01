@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { PageShell } from "@/components/PageShell";
+import { RouteErrorFallback, RouteNotFound } from "@/components/RouteError";
 import { ArrowRight } from "lucide-react";
 import kitchen from "@/assets/kitchen.jpg";
 import bedroom from "@/assets/bedroom.jpg";
@@ -13,7 +14,7 @@ import pooja from "@/assets/pooja.jpg";
 import foyer from "@/assets/foyer.jpg";
 import fullHome from "@/assets/full-home.jpg";
 
-export const Route = createFileRoute("/design-ideas")({
+export const Route = createFileRoute("/design-ideas/")({
   head: () => ({
     meta: [
       { title: "Home Interior Design Ideas — Luxe Infra" },
@@ -23,6 +24,8 @@ export const Route = createFileRoute("/design-ideas")({
     ],
   }),
   component: DesignIdeas,
+  errorComponent: ({ error, reset }) => <RouteErrorFallback error={error} reset={reset} />,
+  notFoundComponent: () => <RouteNotFound />,
 });
 
 const items = [
