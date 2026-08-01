@@ -1,5 +1,7 @@
-import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { createFileRoute, Link, notFound, isNotFound } from "@tanstack/react-router";
 import { PageShell } from "@/components/PageShell";
+import { SafeImage } from "@/components/SafeImage";
+import { RouteErrorFallback, RouteNotFound } from "@/components/RouteError";
 import { ArrowLeft } from "lucide-react";
 
 const allImages = import.meta.glob("/src/assets/ideas/**/*.jpg", {
@@ -26,11 +28,20 @@ export const Route = createFileRoute("/design-ideas/$category")({
   loader: ({ params }): { meta: { title: string; blurb: string }; images: string[] } => {
     const meta = categories[params.category];
     if (!meta) throw notFound();
-    const prefix = `/src/assets/ideas/${params.category}/`;
-    const images: string[] = Object.entries(allImages)
-      .filter(([k]) => k.startsWith(prefix))
-      .sort(([a], [b]) => a.localeCompare(b))
-      .map(([, url]) => url);
+
+    let images: string[] = [];
+    try {
+      const prefix = `/src/assets/ideas/${params.category}/`;
+      images = Object.entries(allImages)
+        .filter(([k]) => k.startsWith(prefix))
+        .sort(([a], [b]) => a.localeCompare(b))
+        .map(([, url]) => url);
+    } catch (error) {
+      // A gallery hiccup shouldn't take the whole page down — show the page without images.
+      console.error(error);
+      images = [];
+    }
+
     return { meta, images };
   },
   head: ({ loaderData }) => ({
@@ -40,27 +51,19 @@ export const Route = createFileRoute("/design-ideas/$category")({
           { name: "description", content: loaderData.meta.blurb },
           { property: "og:title", content: `${loaderData.meta.title} — Luxe Infra` },
           { property: "og:description", content: loaderData.meta.blurb },
-          { property: "og:image", content: loaderData.images[0] },
+          ...(loaderData.images[0] ? [{ property: "og:image", content: loaderData.images[0] }] : []),
         ]
       : [],
   }),
   component: CategoryPage,
-  errorComponent: ({ error }) => (
-    <PageShell>
-      <div className="mx-auto max-w-3xl px-5 py-24 text-center">
-        <h1 className="font-display text-4xl">Something went wrong</h1>
-        <p className="mt-3 text-muted-foreground">{error.message}</p>
-        <Link to="/design-ideas" className="mt-6 inline-block text-primary underline">Back to Design Ideas</Link>
-      </div>
-    </PageShell>
-  ),
+  errorComponent: ({ error, reset }) =>
+    isNotFound(error) ? (
+      <RouteNotFound title="Category not found" description="We couldn't find that design category." />
+    ) : (
+      <RouteErrorFallback error={error} reset={reset} title="This gallery didn't load" />
+    ),
   notFoundComponent: () => (
-    <PageShell>
-      <div className="mx-auto max-w-3xl px-5 py-24 text-center">
-        <h1 className="font-display text-4xl">Category not found</h1>
-        <Link to="/design-ideas" className="mt-6 inline-block text-primary underline">Back to Design Ideas</Link>
-      </div>
-    </PageShell>
+    <RouteNotFound title="Category not found" description="We couldn't find that design category." />
   ),
 });
 
