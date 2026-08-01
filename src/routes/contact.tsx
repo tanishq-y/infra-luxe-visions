@@ -1,7 +1,10 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { PageShell } from "@/components/PageShell";
-import { Phone, Mail, MapPin, Clock } from "lucide-react";
+import { RouteErrorFallback } from "@/components/RouteError";
+import { Phone, Mail, MapPin, Clock, AlertCircle, CheckCircle2, Loader2 } from "lucide-react";
 import { useState } from "react";
+import { z } from "zod";
+import { toast } from "sonner";
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
@@ -13,10 +16,92 @@ export const Route = createFileRoute("/contact")({
     ],
   }),
   component: Contact,
+  errorComponent: ({ error, reset }) => <RouteErrorFallback error={error} reset={reset} />,
 });
 
+const contactSchema = z.object({
+  name: z
+    .string()
+    .trim()
+    .min(2, { message: "Please enter your full name." })
+    .max(100, { message: "Name must be under 100 characters." }),
+  phone: z
+    .string()
+    .trim()
+    .regex(/^[+\d][\d\s-]{7,17}$/, { message: "Please enter a valid phone number." }),
+  email: z
+    .string()
+    .trim()
+    .email({ message: "Please enter a valid email address." })
+    .max(255, { message: "Email must be under 255 characters." }),
+  projectType: z.string().trim().min(1).max(60),
+  message: z.string().trim().max(1000, { message: "Please keep it under 1000 characters." }).optional(),
+});
+
+type FieldErrors = Partial<Record<keyof z.infer<typeof contactSchema>, string>>;
+
+const WHATSAPP_NUMBER = "9026271638";
+
 function Contact() {
-  const [sent, setSent] = useState(false);
+  const [errors, setErrors] = useState<FieldErrors>({});
+  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
+
+  function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setStatus("sending");
+
+    try {
+      const data = Object.fromEntries(new FormData(event.currentTarget).entries());
+      const parsed = contactSchema.safeParse(data);
+
+      if (!parsed.success) {
+        const fieldErrors: FieldErrors = {};
+        for (const issue of parsed.error.issues) {
+          const key = issue.path[0] as keyof FieldErrors;
+          if (key && !fieldErrors[key]) fieldErrors[key] = issue.message;
+        }
+        setErrors(fieldErrors);
+        setStatus("idle");
+        toast.error("Please check the highlighted fields and try again.");
+        return;
+      }
+
+      setErrors({});
+
+      const v = parsed.data;
+      const text = [
+        `Hi Luxe Infra, I'd like a free consultation.`,
+        `Name: ${v.name}`,
+        `Phone: ${v.phone}`,
+        `Email: ${v.email}`,
+        `Project: ${v.projectType}`,
+        v.message ? `Details: ${v.message}` : "",
+      ]
+        .filter(Boolean)
+        .join("\n");
+
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+      const opened = window.open(url, "_blank", "noopener,noreferrer");
+      if (!opened) {
+        toast.message("Pop-up blocked", {
+          description: "Please allow pop-ups, or call us on 90262 71638.",
+        });
+      }
+
+      setStatus("sent");
+      toast.success("Thank you! We'll be in touch within 24 hours.");
+    } catch (error) {
+      console.error(error);
+      setStatus("error");
+      toast.error("We couldn't send your request. Please call 90262 71638 instead.");
+    }
+  }
+
+  const fieldClass = (hasError?: string) =>
+    `mt-2 w-full rounded-lg border bg-background px-4 py-3 text-sm outline-none transition focus:border-primary ${
+      hasError ? "border-destructive" : "border-input"
+    }`;
+
 
   return (
     <PageShell>
