@@ -31,10 +31,11 @@
   --color-gold: var(--gold);
   --font-display: "Cormorant Garamond", "Playfair Display", Georgia, serif;
   --font-sans: "Jost", system-ui, sans-serif;
-  --shadow-elegant: 0 20px 60px -20px color-mix(in oklab, var(--primary) 30%, transparent);
-  --shadow-card: 0 8px 30px -10px oklch(0 0 0 / 0.12);
-  --gradient-hero: linear-gradient(135deg, oklch(0.32 0.18 265) 0%, oklch(0.42 0.20 260) 100%);
-  --gradient-overlay: linear-gradient(180deg, transparent 40%, oklch(0 0 0 / 0.65) 100%);
+  --shadow-elegant: 0 20px 60px -20px color-mix(in oklab, var(--primary) 35%, transparent);
+  --shadow-card: 0 8px 30px -10px oklch(0.35 0.06 60 / 0.16);
+  --gradient-hero: linear-gradient(135deg, oklch(0.55 0.13 45) 0%, oklch(0.68 0.12 70) 100%);
+  --gradient-overlay: linear-gradient(180deg, transparent 40%, oklch(0.2 0.03 50 / 0.6) 100%);
+  --gradient-warm: linear-gradient(120deg, oklch(0.97 0.02 80) 0%, oklch(0.95 0.035 60) 45%, oklch(0.96 0.03 45) 100%);
 }
 
 :root {
