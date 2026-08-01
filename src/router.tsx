@@ -19,6 +19,7 @@ export const getRouter = () => {
     scrollRestoration: true,
     defaultPreloadStaleTime: 0,
     defaultErrorComponent: ({ error, reset }) => <RouteErrorFallback error={error} reset={reset} />,
+    notFoundMode: "root",
     defaultNotFoundComponent: () => <RouteNotFound />,
   });
 
