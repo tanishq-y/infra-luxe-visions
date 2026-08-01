@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { PageShell } from "@/components/PageShell";
+import { RouteErrorFallback, RouteNotFound } from "@/components/RouteError";
 import living from "@/assets/living.jpg";
 import bedroom from "@/assets/bedroom.jpg";
 import kitchen from "@/assets/kitchen.jpg";
@@ -17,6 +18,8 @@ export const Route = createFileRoute("/projects")({
     ],
   }),
   component: Projects,
+  errorComponent: ({ error, reset }) => <RouteErrorFallback error={error} reset={reset} />,
+  notFoundComponent: () => <RouteNotFound />,
 });
 
 const projects = [

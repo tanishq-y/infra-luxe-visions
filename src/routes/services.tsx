@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { PageShell } from "@/components/PageShell";
+import { RouteErrorFallback, RouteNotFound } from "@/components/RouteError";
 import { ChefHat, Bed, Sofa, Bath, Archive, Lightbulb, Paintbrush, Home } from "lucide-react";
 
 export const Route = createFileRoute("/services")({
@@ -12,6 +13,8 @@ export const Route = createFileRoute("/services")({
     ],
   }),
   component: Services,
+  errorComponent: ({ error, reset }) => <RouteErrorFallback error={error} reset={reset} />,
+  notFoundComponent: () => <RouteNotFound />,
 });
 
 const services = [

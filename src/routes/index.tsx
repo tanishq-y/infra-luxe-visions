@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { PageShell } from "@/components/PageShell";
+import { RouteErrorFallback, RouteNotFound } from "@/components/RouteError";
 import { ArrowRight, Sparkles, ShieldCheck, Hammer, Clock, MessageCircle } from "lucide-react";
 import heroImg from "@/assets/hero-living.jpg";
 import kitchen from "@/assets/kitchen.jpg";
@@ -24,6 +25,8 @@ export const Route = createFileRoute("/")({
     ],
   }),
   component: HomePage,
+  errorComponent: ({ error, reset }) => <RouteErrorFallback error={error} reset={reset} />,
+  notFoundComponent: () => <RouteNotFound />,
 });
 
 const categories = [
