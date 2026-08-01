@@ -11,10 +11,11 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as ServicesRouteImport } from './routes/services'
 import { Route as ProjectsRouteImport } from './routes/projects'
-import { Route as DesignIdeasRouteImport } from './routes/design-ideas'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as AboutRouteImport } from './routes/about'
+import { Route as DesignIdeasRouteRouteImport } from './routes/design-ideas.route'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as DesignIdeasIndexRouteImport } from './routes/design-ideas.index'
 import { Route as DesignIdeasCategoryRouteImport } from './routes/design-ideas.$category'
 
 const ServicesRoute = ServicesRouteImport.update({
@@ -27,11 +28,6 @@ const ProjectsRoute = ProjectsRouteImport.update({
   path: '/projects',
   getParentRoute: () => rootRouteImport,
 } as any)
-const DesignIdeasRoute = DesignIdeasRouteImport.update({
-  id: '/design-ideas',
-  path: '/design-ideas',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const ContactRoute = ContactRouteImport.update({
   id: '/contact',
   path: '/contact',
@@ -42,80 +38,94 @@ const AboutRoute = AboutRouteImport.update({
   path: '/about',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DesignIdeasRouteRoute = DesignIdeasRouteRouteImport.update({
+  id: '/design-ideas',
+  path: '/design-ideas',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DesignIdeasIndexRoute = DesignIdeasIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => DesignIdeasRouteRoute,
+} as any)
 const DesignIdeasCategoryRoute = DesignIdeasCategoryRouteImport.update({
   id: '/$category',
   path: '/$category',
-  getParentRoute: () => DesignIdeasRoute,
+  getParentRoute: () => DesignIdeasRouteRoute,
 } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/design-ideas': typeof DesignIdeasRouteRouteWithChildren
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
-  '/design-ideas': typeof DesignIdeasRouteWithChildren
   '/projects': typeof ProjectsRoute
   '/services': typeof ServicesRoute
   '/design-ideas/$category': typeof DesignIdeasCategoryRoute
+  '/design-ideas/': typeof DesignIdeasIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
-  '/design-ideas': typeof DesignIdeasRouteWithChildren
   '/projects': typeof ProjectsRoute
   '/services': typeof ServicesRoute
   '/design-ideas/$category': typeof DesignIdeasCategoryRoute
+  '/design-ideas': typeof DesignIdeasIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/design-ideas': typeof DesignIdeasRouteRouteWithChildren
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
-  '/design-ideas': typeof DesignIdeasRouteWithChildren
   '/projects': typeof ProjectsRoute
   '/services': typeof ServicesRoute
   '/design-ideas/$category': typeof DesignIdeasCategoryRoute
+  '/design-ideas/': typeof DesignIdeasIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/design-ideas'
     | '/about'
     | '/contact'
-    | '/design-ideas'
     | '/projects'
     | '/services'
     | '/design-ideas/$category'
+    | '/design-ideas/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/about'
     | '/contact'
-    | '/design-ideas'
     | '/projects'
     | '/services'
     | '/design-ideas/$category'
+    | '/design-ideas'
   id:
     | '__root__'
     | '/'
+    | '/design-ideas'
     | '/about'
     | '/contact'
-    | '/design-ideas'
     | '/projects'
     | '/services'
     | '/design-ideas/$category'
+    | '/design-ideas/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  DesignIdeasRouteRoute: typeof DesignIdeasRouteRouteWithChildren
   AboutRoute: typeof AboutRoute
   ContactRoute: typeof ContactRoute
-  DesignIdeasRoute: typeof DesignIdeasRouteWithChildren
   ProjectsRoute: typeof ProjectsRoute
   ServicesRoute: typeof ServicesRoute
 }
@@ -136,13 +146,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProjectsRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/design-ideas': {
-      id: '/design-ideas'
-      path: '/design-ideas'
-      fullPath: '/design-ideas'
-      preLoaderRoute: typeof DesignIdeasRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/contact': {
       id: '/contact'
       path: '/contact'
@@ -157,6 +160,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AboutRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/design-ideas': {
+      id: '/design-ideas'
+      path: '/design-ideas'
+      fullPath: '/design-ideas'
+      preLoaderRoute: typeof DesignIdeasRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/': {
       id: '/'
       path: '/'
@@ -164,33 +174,41 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/design-ideas/': {
+      id: '/design-ideas/'
+      path: '/'
+      fullPath: '/design-ideas/'
+      preLoaderRoute: typeof DesignIdeasIndexRouteImport
+      parentRoute: typeof DesignIdeasRouteRoute
+    }
     '/design-ideas/$category': {
       id: '/design-ideas/$category'
       path: '/$category'
       fullPath: '/design-ideas/$category'
       preLoaderRoute: typeof DesignIdeasCategoryRouteImport
-      parentRoute: typeof DesignIdeasRoute
+      parentRoute: typeof DesignIdeasRouteRoute
     }
   }
 }
 
-interface DesignIdeasRouteChildren {
+interface DesignIdeasRouteRouteChildren {
   DesignIdeasCategoryRoute: typeof DesignIdeasCategoryRoute
+  DesignIdeasIndexRoute: typeof DesignIdeasIndexRoute
 }
 
-const DesignIdeasRouteChildren: DesignIdeasRouteChildren = {
+const DesignIdeasRouteRouteChildren: DesignIdeasRouteRouteChildren = {
   DesignIdeasCategoryRoute: DesignIdeasCategoryRoute,
+  DesignIdeasIndexRoute: DesignIdeasIndexRoute,
 }
 
-const DesignIdeasRouteWithChildren = DesignIdeasRoute._addFileChildren(
-  DesignIdeasRouteChildren,
-)
+const DesignIdeasRouteRouteWithChildren =
+  DesignIdeasRouteRoute._addFileChildren(DesignIdeasRouteRouteChildren)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  DesignIdeasRouteRoute: DesignIdeasRouteRouteWithChildren,
   AboutRoute: AboutRoute,
   ContactRoute: ContactRoute,
-  DesignIdeasRoute: DesignIdeasRouteWithChildren,
   ProjectsRoute: ProjectsRoute,
   ServicesRoute: ServicesRoute,
 }
