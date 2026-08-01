@@ -211,3 +211,12 @@ function Contact() {
     </PageShell>
   );
 }
+
+function FieldError({ children }: { children: React.ReactNode }) {
+  return (
+    <span className="mt-1.5 flex items-center gap-1.5 text-xs text-destructive">
+      <AlertCircle className="h-3.5 w-3.5" />
+      {children}
+    </span>
+  );
+}
